@@ -53,6 +53,38 @@ const drawOval = (
   ctx.fill();
 };
 
+// Draw mirrored spear shafts and oval heads behind the emblem.
+const drawSpear = (spearHeadX, spearHeadY, spearAngle) => {
+  ctx.save();
+  ctx.translate(spearHeadX, spearHeadY);
+  ctx.rotate(spearAngle);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.strokeStyle = "#000000";
+  ctx.lineWidth = 0.25 * emblemScale;
+  ctx.fillRect(-1 * emblemScale, 12 * emblemScale, 2 * emblemScale, 100 * emblemScale);
+  ctx.strokeRect(-1 * emblemScale, 12 * emblemScale, 2 * emblemScale, 100 * emblemScale);
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.ellipse(
+    spearHeadX,
+    spearHeadY,
+    3 * emblemScale,
+    13 * emblemScale,
+    spearAngle,
+    0,
+    Math.PI * 2,
+  );
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.strokeStyle = "#000000";
+  ctx.lineWidth = 0.25 * emblemScale;
+  ctx.stroke();
+};
+
+drawSpear(centerX + 32 * emblemScale, centerY - 44 * emblemScale, Math.PI / 6);
+drawSpear(centerX - 32 * emblemScale, centerY - 44 * emblemScale, -Math.PI / 6);
+
 drawOval(0, 24, 48, "#BB0000");
 
 // Keep the black side ovals inside the red base so their outer edges follow its curve.
@@ -86,3 +118,5 @@ ctx.restore();
 });
 
 drawOval(0, 4, 6, "#FFFFFF");
+
+
