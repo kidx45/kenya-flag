@@ -82,8 +82,8 @@ const drawSpear = (spearHeadX, spearHeadY, spearAngle) => {
   ctx.stroke();
 };
 
-drawSpear(centerX + 32 * emblemScale, centerY - 44 * emblemScale, Math.PI / 6);
-drawSpear(centerX - 32 * emblemScale, centerY - 44 * emblemScale, -Math.PI / 6);
+drawSpear(centerX + 30 * emblemScale, centerY - 40 * emblemScale, Math.PI / 6);
+drawSpear(centerX - 30 * emblemScale, centerY - 40 * emblemScale, -Math.PI / 6);
 
 drawOval(0, 24, 48, "#BB0000");
 
